@@ -1,0 +1,7 @@
+logs/
+__pycache__/
+*.pyc
+*_backup_*
+_to_delete/
+/diagnostic_report.txt
+/.3d-texturing-report-*

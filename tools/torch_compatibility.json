@@ -1,0 +1,24 @@
+{
+  "checked": "2026-11-25",
+  "sources": [
+    "https://pytorch.org/get-started/previous-versions/",
+    "https://download.pytorch.org/whl/cu118/torch/",
+    "https://download.pytorch.org/whl/cu118/torchvision/",
+    "https://download.pytorch.org/whl/cu118/torchaudio/",
+    "https://docs.nvidia.com/cuda/archive/11.8.0/cuda-toolkit-release-notes/index.html"
+  ],
+  "combinations": [
+    {
+      "platform": "win-amd64",
+      "python": "3.13",
+      "abi": "cp313",
+      "compute_capability": "6.1",
+      "min_driver": "522.06",
+      "min_comfyui": "0.45.0",
+      "max_comfyui": "0.46.2",
+      "index": "https://download.pytorch.org/whl/cu118",
+      "packages": {"torch": "2.7.1+cu118", "torchvision": "0.22.1+cu118", "torchaudio": "2.7.1+cu118"},
+      "evidence": "GTX 1070 Ti and CPython 3.13.12 in Comfy Desktop: owner reported successful RemoveBackground after this change. Full workflow generation and automated replacement on Pascal are unverified."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+ "id": "3d-texturing",
+ "name": "sofiakholina 3D-Texturing",
+ "repo_url": "https://github.com/sofiakholina/sofiakholina-3D-Texturing",
+ "update_url": "https://raw.githubusercontent.com/sofiakholina/sofiakholina-3D-Texturing/main/tools/manifest.json",
+ "workflow_folder": "",
+ "comfyui_min": "0.47.1",
+ "comfyui_tested": "0.47.1",
+ "groups": [
+  {
+   "id": "base",
+   "always": true,
+   "workflows": [
+    "3D-Texturing.json"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "s_tools",
+   "folder": "s_tools",
+   "signature": [
+    "__init__.py",
+    "fbx_reader.py",
+    "ultratex.py"
+   ],
+   "own": true,
+   "ref": "a80f6e8bda8f31b69e67d1dbca8243ba8880ab40",
+   "sha256": "dcb9ab9082e5a70e8e2548327195307883c361b9ab4be29a7ed664502ead5fd9",
+   "pip": [],
+   "groups": [
+    "base"
+   ],
+   "workflows": [
+    "3D-Texturing.json"
+   ],
+   "url": "https://codeload.github.com/sofiakholina/sofiakholina-s_tools/zip/a80f6e8bda8f31b69e67d1dbca8243ba8880ab40",
+   "previous": {
+    ".gitignore": "78be6917d445e25934d30f49e299e02ce3d4125e79f68dc337d63bbbf55c2992",
+    "__init__.py": "9546cf9c7681e73f166281cc80fb813a92b3844b810482ae752779a0bd2ff759",
+    "CHANGELOG.md": "4e155fed797d411c3527bc3a5c30bfb2074f800de0854838a9d0f4d00eb86010",
+    "fbx_reader.py": "e7c3981660a51d0d9a2f5c7dc5a2d84ca95dc8309926c42182d9ab8bdfe13da0",
+    "js/s_tools.js": "c3f5bf2dabc5991280619c953e800bc1d1397411bfe464f9a9e8197f16658a1e",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "mesh_writers.py": "97796f19ba18c87a42052dac3048bfd0ec3132be7781021fc950600d0e2002b0",
+    "pyproject.toml": "b615e5f8c963193858fefe95fffde4b595abb0cfa2ea46751855226ee7ce288e",
+    "README.md": "92cf5a63f94e9d6bc85c29a3ac075fcc1b07bb63fd25a01d1f49a19345e0ce3f",
+    "textured_writers.py": "a01cbcdac32cee137966970ac71f402a0511b6f624a94da75f677c60433d7fe7",
+    "ultratex.py": "b9b033bb3e20b42e3481a9919427a8204e1350134e63e23f447f92fad40623db"
+   },
+   "custom_classes": [
+    "SLoadImageOptional",
+    "SSave3D",
+    "SUltraTexBake",
+    "SUltraTexMatchedConditioning",
+    "SUltraTexMatchedSampler",
+    "SUltraTexMeshAuto",
+    "SUltraTexUnifiedViews"
+   ],
+   "sources": {
+    "__init__.py": "0dfff8abbcd2ad91c359265d3ac998937af853ce098388228e02ac56ea05688d",
+    "fbx_reader.py": "9dc754715912b0b24ca96156abfb7b1e2bd20ad709613bda959f85bdc4249e99",
+    "js/mesh_drop.js": "2f646ec30aaad4eaf84b3a9c13ec4ceeb177df2afd6aa2a16b0c7d63409ae9c1",
+    "js/s_tools.js": "ccb3dd17127e284335efddbe92c1d4c49481ab1d2a4d4cd922ae7cd705119c31",
+    "mesh_upload.py": "cea5400b54134d5266755dc57eeaadc6b006d99fffefc73bfbe600055d4aea27",
+    "mesh_writers.py": "97796f19ba18c87a42052dac3048bfd0ec3132be7781021fc950600d0e2002b0",
+    "native_match.py": "4daafc06d2f0e3ce7cd780caf19191c32addf9fd75524bb4eaac75f7671b2c28",
+    "parts.py": "6ef9b4ab84a6349529e419544c5fed38e38e4be5b257c2134bccfd0f451578da",
+    "polygon_topology.py": "b7361a8b1454de6291077bf29f38730aeac3d87e17ba0cf9a118deb80eb329ce",
+    "polygon_writers.py": "885be92a3480c2e8f2d3575d95117bd14c0b4d0301cd31ab7f71989f2857b5bb",
+    "textured_writers.py": "980b40166d1fb4e1082a101eb44148f7e521ee54de5501bfbd2d8cd7e291275b",
+    "ultratex.py": "b9b033bb3e20b42e3481a9919427a8204e1350134e63e23f447f92fad40623db",
+    "unified_bridge.py": "aece5f1398856ec89546317baf2b32a1604fb1add4a1d5b681513139c55a4be4"
+   }
+  },
+  {
+   "name": "ComfyUI-UltraTex (visualbruno)",
+   "folder": "ComfyUI-UltraTex",
+   "signature": [
+    "nodes.py",
+    "ultratex_core/bake.py"
+   ],
+   "ref": "1f2392308e7d08374cb1c3844afe7e3ee2fadbe0",
+   "label": "1f23923",
+   "url": "https://codeload.github.com/visualbruno/ComfyUI-UltraTex/zip/1f2392308e7d08374cb1c3844afe7e3ee2fadbe0",
+   "pip": [
+    "trimesh",
+    "moderngl",
+    "xatlas",
+    "scipy"
+   ],
+   "groups": [
+    "base"
+   ],
+   "workflows": [
+    "3D-Texturing.json"
+   ],
+   "custom_classes": [
+    "UltraTexPrep",
+    "UltraTexRenderViews",
+    "UltraTexRotateRig",
+    "UltraTexSampler"
+   ],
+   "sha256": "41b52891d94527bb4c18398849d9aa78d556e9515194519e079dfedcc5d9f877",
+   "sources": {
+    "__init__.py": "4c0f96b0f0006df5a559d09d44b8d521a32d7992383223310b5ba2a3f88e3e42",
+    "nodes.py": "a224ca22954886dee6bd586f246000eb7b25eee63c74ee5ca641f0b7c12242fc",
+    "ultratex_core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ultratex_core/bake.py": "adbdd872638eec778a668d8af48fc4f7388c85a30e01eebac4e146925c166fe3",
+    "ultratex_core/lora.py": "9682c8069b7b45984c9752afcc96fa942799d48f40a9940171e10614b346094c",
+    "ultratex_core/optim.py": "ef061f9b1a393fc30aee060e9e0ae73de7884a4c626d77662b25b0f4f946c4aa",
+    "ultratex_core/prep.py": "114687de06c2acb306031f118806bd9dfcafc2a0fc9a157196438a925c3b4b52",
+    "ultratex_core/render.py": "f6b5f20f426c7f2ff6aa90180ae168b3e4d710b5a95df23f7268c0b51cb01783",
+    "ultratex_core/sampling.py": "5e2b34c6c9a7255b106e22a76248271500a26f5254e1de176351676960faf2b6",
+    "ultratex_core/sparse_attention/__init__.py": "97a4ed1a9f01068908dcf1b463a340e4d2864ca6d681036d224cde75088ac127",
+    "ultratex_core/sparse_attention/core.py": "070586dd77d504d9ed35026e585cc3c48aefb141c694e8b797288b6143f3a8a0",
+    "ultratex_core/sparse_attention/kernel.py": "4f18260ae3509e93bb2e86431d15472de17758766c11f14d5f89f8d89d3c4790",
+    "ultratex_core/sparse_attention/utils.py": "6899709e8c6291f78b5e816183a2e2aa43b9a63f3313de0ae2dd86dcfc858009"
+   }
+  }
+ ],
+ "models": [
+  {
+   "name": "birefnet.safetensors",
+   "folder": "background_removal",
+   "size": 444473596,
+   "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154",
+   "urls": [
+    "https://huggingface.co/Comfy-Org/BiRefNet/resolve/884af709e9b795d89dafbf97f29c8d6a2386f5c6/background_removal/birefnet.safetensors"
+   ],
+   "source": "https://huggingface.co/Comfy-Org/BiRefNet",
+   "license": "MIT",
+   "workflows": [
+    "3D-Texturing.json"
+   ]
+  },
+  {
+   "name": "flux-2-klein-9b_empty_prompt.safetensors",
+   "folder": "embeddings",
+   "size": 25170136,
+   "sha256": "e669c60cb10b22a71b4fd5b7150595cc95090bd7958abe4a8e6917a482957de7",
+   "urls": [
+    "https://huggingface.co/Comfy-Org/UltraTex/resolve/42368baa82740df7888146a94989eb9f566651bd/embeddings/flux-2-klein-9b_empty_prompt.safetensors"
+   ],
+   "source": "https://huggingface.co/Comfy-Org/UltraTex",
+   "license": "FLUX Non-Commercial License",
+   "workflows": [
+    "3D-Texturing.json"
+   ]
+  },
+  {
+   "name": "flux-2-klein-9b_distill_lora_avg_rank_345_bf16.safetensors",
+   "folder": "loras",
+   "size": 1955413970,
+   "sha256": "a9a237e964289a842db1d900c46fb949d15cab9b46f87c950e6b53454fb3d882",
+   "urls": [
+    "https://huggingface.co/Comfy-Org/UltraTex/resolve/42368baa82740df7888146a94989eb9f566651bd/loras/flux-2-klein-9b_distill_lora_avg_rank_345_bf16.safetensors"
+   ],
+   "source": "https://huggingface.co/Comfy-Org/UltraTex",
+   "license": "FLUX Non-Commercial License",
+   "workflows": [
+    "3D-Texturing.json"
+   ]
+  },
+  {
+   "name": "ultratex_flux2_klein_9b_albedo_lora_bf16.safetensors",
+   "folder": "loras",
+   "size": 478172752,
+   "sha256": "3b1915177a81bc2ab43f501355bf39113df0128e6cbc6fedf8b8621d5e06a01c",
+   "urls": [
+    "https://huggingface.co/Comfy-Org/UltraTex/resolve/42368baa82740df7888146a94989eb9f566651bd/loras/ultratex_flux2_klein_9b_albedo_lora_bf16.safetensors"
+   ],
+   "source": "https://huggingface.co/Comfy-Org/UltraTex",
+   "license": "FLUX Non-Commercial License",
+   "workflows": [
+    "3D-Texturing.json"
+   ]
+  },
+  {
+   "name": "ultratex_flux2_vae_fp32.safetensors",
+   "folder": "vae",
+   "size": 336211292,
+   "sha256": "48d3b69e2c4667ea8d26972d67b28cdf4e0d63fa25b39dd2bb2849041ddc5a1f",
+   "urls": [
+    "https://huggingface.co/Comfy-Org/UltraTex/resolve/42368baa82740df7888146a94989eb9f566651bd/vae/ultratex_flux2_vae_fp32.safetensors"
+   ],
+   "source": "https://huggingface.co/Comfy-Org/UltraTex",
+   "license": "FLUX Non-Commercial License",
+   "workflows": [
+    "3D-Texturing.json"
+   ]
+  },
+  {
+   "name": "FLUX-2-Klein-Base-9b-INT4-ConvRot-HQ.safetensors",
+   "folder": "diffusion_models",
+   "size": 6298490232,
+   "sha256": "78572987d7a00f4925801e9d2313e256ea1b049346ec23fb5278297d41ac4fd4",
+   "urls": [
+    "https://huggingface.co/MonsterMMORPG/Wan_GGUF/resolve/fe4537a137f64b8bd73502e50f54e2f57825fed2/FLUX_2_Models/FLUX-2-Klein-Base-9b-INT4-ConvRot-HQ.safetensors"
+   ],
+   "source": "https://huggingface.co/MonsterMMORPG/Wan_GGUF",
+   "license": "FLUX Non-Commercial License",
+   "workflows": [
+    "3D-Texturing.json"
+   ]
+  }
+ ],
+ "version": "3.0.0",
+ "custom_classes": [
+  "SLoadImageOptional",
+  "SSave3D",
+  "SUltraTexBake",
+  "SUltraTexMatchedConditioning",
+  "SUltraTexMatchedSampler",
+  "SUltraTexMeshAuto",
+  "SUltraTexUnifiedViews",
+  "UltraTexPrep",
+  "UltraTexRenderViews",
+  "UltraTexRotateRig",
+  "UltraTexSampler"
+ ],
+ "recommended_vram_gib": {
+  "3D-Texturing.json": 6
+ }
+}
