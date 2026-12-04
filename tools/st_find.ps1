@@ -79,12 +79,12 @@ function Stop-Discovery {
     if ($cmd -ne "uninstall") {
         $report = Join-Path $root "diagnostic_report.txt"
         try {
-            Set-Content -LiteralPath $report -Encoding UTF8 -Value "Mode: $cmd" , "Installer: 3D-Texturing" , "OS: $([Environment]::OSVersion.VersionString)" , "E01: ComfyUI or its Python could not be selected."
+            Set-Content -LiteralPath $report -Encoding UTF8 -Value "Mode: $cmd" , "Installer: 3.0.1" , "OS: $([Environment]::OSVersion.VersionString)" , "E01: ComfyUI or its Python could not be selected."
         } catch {
             $reportDir = Join-Path ([IO.Path]::GetTempPath()) ("3D-Texturing-" + [Guid]::NewGuid())
             [void](New-Item -ItemType Directory -Path $reportDir)
             $report = Join-Path $reportDir "diagnostic_report.txt"
-            Set-Content -LiteralPath $report -Encoding UTF8 -Value "Mode: $cmd" , "Installer: 3D-Texturing" , "OS: $([Environment]::OSVersion.VersionString)" , "E01: ComfyUI or its Python could not be selected."
+            Set-Content -LiteralPath $report -Encoding UTF8 -Value "Mode: $cmd" , "Installer: 3.0.1" , "OS: $([Environment]::OSVersion.VersionString)" , "E01: ComfyUI or its Python could not be selected."
         }
         Say "Отправьте мне в Telegram файл diagnostic_report.txt: https://t.me/sofiakholina" "Send me the file diagnostic_report.txt on Telegram: https://t.me/sofiakholina" Yellow
         if ($interactive) {

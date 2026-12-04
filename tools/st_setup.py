@@ -26,6 +26,7 @@ import st_dependencies as deps
 import st_files as files
 import st_gpu as gpu
 import st_instance as runtime
+import st_s_tools
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
@@ -558,6 +559,7 @@ class Setup:
 
     def verify(self, selected, schemas):
         ready = True
+        pack_ok = st_s_tools.Pack(self).ready(schemas)
         reported_missing = set()
         for name in selected:
             correct = (self.workflows() / name).is_file()
@@ -569,7 +571,8 @@ class Setup:
             for node in self.relevant("nodes", [name]):
                 found, conflicts = files.node_locations(self.instance, node)
                 self.ui.record(f"{node['name']} pin={node['ref']}; found={found}; conflicts={conflicts}")
-                if len(found) != 1 or conflicts or self.shadowed(node, found, schemas) or not self.pinned(node, found[0]) or deps.missing(node["pip"]):
+                node_ok = pack_ok if node["folder"] == "s_tools" else not (len(found) != 1 or conflicts or self.shadowed(node, found, schemas) or not self.pinned(node, found[0]) or deps.missing(node["pip"]))
+                if not node_ok:
                     self.ui.tell(f"{name}: проблема с пакетом нод {node['name']}. Подробности в диагностическом отчёте.",
                                  f"{name}: there is a problem with the {node['name']} node pack. See the diagnostic report for details.", "action", "E06")
                     correct = False
@@ -621,14 +624,12 @@ class Setup:
     def node_plan(self, selected, schemas):
         changes = []
         for node in self.relevant("nodes", selected):
+            if node["folder"] == "s_tools":
+                continue
             found, conflicts = self.locations(node)
             if self.shadowed(node, found, schemas):
-                if node["folder"] == "s_tools":
-                    self.ui.tell("Обнаружен конфликт нод s_tools. Перезапустите ComfyUI и снова запустите установщик. Если проблема осталась, используйте отдельную установку ComfyUI.",
-                                 "Conflicting s_tools nodes were detected. Restart ComfyUI and run the installer again. If the problem persists, use a separate ComfyUI installation.", "error", "E06")
-                else:
-                    self.ui.tell(f"Конфликт классов {node['name']}. Перезапустите ComfyUI или выберите отдельный экземпляр.",
-                                 f"Conflicting classes for {node['name']}. Restart ComfyUI or choose a separate installation.", "error", "E06")
+                self.ui.tell(f"Конфликт классов {node['name']}. Перезапустите ComfyUI или выберите отдельный экземпляр.",
+                             f"Conflicting classes for {node['name']}. Restart ComfyUI or choose a separate installation.", "error", "E06")
                 return None
             if len(found) == 1 and not conflicts and self.pinned(node, found[0]):
                 self.journal.data["used_nodes"][node["name"]] = found[0]
@@ -637,16 +638,11 @@ class Setup:
             current = files.tree(target) if found and found == [runtime.canonical(target)] else None
             owned = self.journal.owned(target, "node")
             repair = owned and current is not None and current.items() <= owned["snapshot"].items()
-            upgrade = current is not None and current == node.get("previous")
             if conflicts or len(found) > 1 or (found and (
-                    self.journal.possibly_shared(target) or not (upgrade or repair))):
+                    self.journal.possibly_shared(target) or not repair)):
                 self.ui.record(f"{node['name']}: {found}; {conflicts}")
-                if node["folder"] == "s_tools":
-                    self.ui.tell("Установщик не может безопасно заменить s_tools, не нарушив работу других workflow. Ваши файлы оставлены без изменений. Рекомендуется использовать отдельную установку ComfyUI.",
-                                 "The installer cannot safely replace s_tools without affecting other workflows. Your files have been left unchanged. We recommend using a separate ComfyUI installation.", "error", "E06")
-                else:
-                    self.ui.tell(f"Не удалось безопасно заменить {node['name']}. Используйте отдельный экземпляр ComfyUI.",
-                                 f"Cannot safely replace {node['name']}. Use a separate ComfyUI installation.", "error", "E06")
+                self.ui.tell(f"Не удалось безопасно заменить {node['name']}. Используйте отдельный экземпляр ComfyUI.",
+                             f"Cannot safely replace {node['name']}. Use a separate ComfyUI installation.", "error", "E06")
                 return None
             if found and not self.ui.confirm("replace_nodes",
                                              f"Сделать резервную копию и установить проверенную версию {node['name']}?",
@@ -723,6 +719,10 @@ class Setup:
             names = ", ".join(missing)
             self.ui.tell("Необходимо установить дополнительные библиотеки Python. Установщик сделает это автоматически.\n" + names,
                          "Additional Python libraries are required. The installer will install them automatically.\n" + names, "action")
+        pack = st_s_tools.Pack(self)
+        pack_plan = pack.plan(schemas)
+        if pack_plan and pack_plan[1] is None:
+            self.ui.tell("Необходимо установить пакет нод: s_tools", "Node pack to install: s_tools", "action")
         for node, dest, _ in nodes:
             self.ui.tell(f"Необходимо установить пакет нод: {node['name']}\nПапка: {dest}", f"Node pack to install: {node['name']}\nFolder: {dest}", "action")
         models = []
@@ -758,14 +758,30 @@ class Setup:
                     self.ui.tell(f"Workflow с таким именем уже существует: {name}.\nВаш файл оставлен без изменений.\n\nПереименуйте его в списке Workflows в ComfyUI и снова запустите Install.bat.",
                                  f"A workflow with this name already exists: {name}.\nYour file has been left unchanged.\n\nRename it in the ComfyUI Workflows list and run Install.bat again.", "action", "E09")
         self.journal.save()
-        if not (nodes or models or workflows or missing):
+        if not (nodes or models or workflows or missing or pack_plan):
             return 0 if self.verify(selected, schemas) and not had_conflicts else 2
-        if check and not self.ui.confirm("repair_files", "Выполнить перечисленные исправления?",
-                                         "Apply the listed fixes?"):
+        pack_confirmed = pack_plan and pack_plan[1] is not None
+        if check and (nodes or models or workflows or missing or not pack_confirmed) and not self.ui.confirm(
+                "repair_files", "Выполнить перечисленные исправления?", "Apply the listed fixes?"):
             return 2
-        if not self.close(self.dedicated()):
-            return 3
         previous = self.instance
+        if pack_plan:
+            closed = False
+            try:
+                with pack.stage() as source:
+                    if not self.close(self.dedicated()):
+                        return 3
+                    closed = True
+                    pack.install(pack_plan, source)
+            except (OSError, ValueError, RuntimeError) as error:
+                self.ui.record(f"s_tools: {error}")
+                self.ui.tell("Не удалось обновить s_tools. Проверьте отчёт и снова запустите Check.bat.",
+                             "Could not update s_tools. Check the report and run Check.bat again.", "error", "E06")
+                if closed:
+                    self.reopen(previous)
+                return 2
+        elif not self.close(self.dedicated()):
+            return 3
         if missing:
             with tempfile.TemporaryDirectory() as temp:
                 work = Path(temp)
@@ -805,6 +821,8 @@ class Setup:
                 self.journal.data["installed"].append(name)
             self.journal.claim(path, "workflow", files.signature(path))
         if not self.reopen(previous):
+            return 2
+        if pack_plan and not st_s_tools.Pack(self).settle(self.schemas()):
             return 2
         environment_ok = self.environment(selected, repair=False)
         files_ok = self.verify(selected, self.schemas())
@@ -885,11 +903,21 @@ class Setup:
 
     def run(self):
         if not self.bind():
+            if self.args.command != "uninstall" and os.path.lexists(st_s_tools.pending_path(self.state)):
+                with files.locked(self.state.parent / "3D-Generation"), files.locked(self.state):
+                    st_s_tools.recover_without_api(self)
             return 2
         with files.locked(self.state.parent / "3D-Generation"), files.locked(self.state):
             self.journal = files.Journal(self.state / "instances", self.instance)
+            pack = st_s_tools.Pack(self)
             if self.args.command == "uninstall":
+                if os.path.lexists(pack.pending):
+                    pack.notice("Сначала завершите обновление s_tools через Check.bat.",
+                                "Finish the s_tools update with Check.bat first.")
+                    return 2
                 return self.uninstall()
+            if os.path.lexists(pack.pending) and not pack.settle(self.schemas()):
+                return 2
             if not self.verify_separate_instance():
                 return 2
             check = self.args.command == "check"
@@ -903,7 +931,8 @@ class Setup:
                     self.verify(selected, self.schemas())
                 return 2
             schemas = self.schemas()
-            if check and self.verify(selected, schemas):
+            if check and not pack.update_available(schemas) and self.verify(selected, schemas):
+                self.journal.save()
                 return 0
             return self.apply(selected, schemas, check)
 
@@ -955,6 +984,7 @@ def main():
     try:
         manifest = json.loads((TOOLS / "manifest.json").read_text(encoding="utf-8"))
         setup = Setup(args, console, manifest)
+        console.record(f"Installer: {manifest['version']}")
         modes = {"install": "Установка", "check": "Проверка", "uninstall": "Удаление"}
         title = f"{manifest['name']}"
         console.tell(f"{modes[args.command]} · {title}", f"{args.command.capitalize()} · {title}", "step")
