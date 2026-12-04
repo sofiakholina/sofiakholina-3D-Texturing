@@ -393,8 +393,8 @@ class Setup:
             self.ui.tell(f"Для этого workflow необходим ComfyUI версии {minimum} или новее.\nОбновите ComfyUI.",
                          f"This workflow requires ComfyUI {minimum} or later.\nUpdate ComfyUI.", "error", "E03")
             if self.args.kind == "portable":
-                self.ui.tell("В папке Portable запустите update\\update_comfyui.bat.",
-                             "In the Portable folder, run update\\update_comfyui.bat.")
+                self.ui.tell("В папке Portable запустите update\\update_comfyui_stable.bat.",
+                             "In the Portable folder, run update\\update_comfyui_stable.bat.")
             elif self.args.kind.startswith("comfy-desktop"):
                 self.ui.tell("Установите обновление через Comfy Desktop.", "Install the update through Comfy Desktop.")
             if self.ui.wait("После обновления ComfyUI нажмите здесь Enter. Для выхода из установщика введите 0.",
