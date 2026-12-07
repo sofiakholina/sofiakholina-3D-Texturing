@@ -3,46 +3,27 @@
  "name": "sofiakholina 3D-Texturing",
  "repo_url": "https://github.com/sofiakholina/sofiakholina-3D-Texturing",
  "update_url": "https://raw.githubusercontent.com/sofiakholina/sofiakholina-3D-Texturing/main/tools/manifest.json",
- "workflow_folder": "",
  "comfyui_min": "0.47.1",
- "comfyui_tested": "0.47.1",
- "groups": [
-  {
-   "id": "base",
-   "always": true,
-   "workflows": [
-    "3D-Texturing.json"
-   ]
-  }
- ],
  "nodes": [
   {
    "name": "s_tools",
    "folder": "s_tools",
+   "archive_folder": "sofiakholina-s_tools",
    "signature": [
     "__init__.py",
     "fbx_reader.py",
     "ultratex.py"
    ],
-   "own": true,
-   "ref": "a80f6e8bda8f31b69e67d1dbca8243ba8880ab40",
-   "sha256": "dcb9ab9082e5a70e8e2548327195307883c361b9ab4be29a7ed664502ead5fd9",
    "pip": [],
-   "groups": [
-    "base"
-   ],
    "workflows": [
     "3D-Texturing.json"
    ],
-   "url": "https://codeload.github.com/sofiakholina/sofiakholina-s_tools/zip/a80f6e8bda8f31b69e67d1dbca8243ba8880ab40",
-   "custom_classes": [
-    "SLoadImageOptional",
-    "SSave3D",
-    "SUltraTexBake",
-    "SUltraTexMatchedConditioning",
-    "SUltraTexMatchedSampler",
-    "SUltraTexMeshAuto",
-    "SUltraTexUnifiedViews"
+   "url": "https://codeload.github.com/sofiakholina/sofiakholina-s_tools/zip/refs/heads/main",
+   "documentation": [
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    ".gitignore"
    ]
   },
   {
@@ -53,7 +34,6 @@
     "ultratex_core/bake.py"
    ],
    "ref": "1f2392308e7d08374cb1c3844afe7e3ee2fadbe0",
-   "label": "1f23923",
    "url": "https://codeload.github.com/visualbruno/ComfyUI-UltraTex/zip/1f2392308e7d08374cb1c3844afe7e3ee2fadbe0",
    "pip": [
     "trimesh",
@@ -61,17 +41,8 @@
     "xatlas",
     "scipy"
    ],
-   "groups": [
-    "base"
-   ],
    "workflows": [
     "3D-Texturing.json"
-   ],
-   "custom_classes": [
-    "UltraTexPrep",
-    "UltraTexRenderViews",
-    "UltraTexRotateRig",
-    "UltraTexSampler"
    ],
    "sha256": "41b52891d94527bb4c18398849d9aa78d556e9515194519e079dfedcc5d9f877",
    "sources": {
@@ -177,231 +148,9 @@
    ]
   }
  ],
- "version": "3.0.1",
- "custom_classes": [
-  "SLoadImageOptional",
-  "SSave3D",
-  "SUltraTexBake",
-  "SUltraTexMatchedConditioning",
-  "SUltraTexMatchedSampler",
-  "SUltraTexMeshAuto",
-  "SUltraTexUnifiedViews",
-  "UltraTexPrep",
-  "UltraTexRenderViews",
-  "UltraTexRotateRig",
-  "UltraTexSampler"
- ],
- "recommended_vram_gib": {
-  "3D-Texturing.json": 6
- },
- "s_tools_releases": {
-  "releases": [
-   {
-    "ref": "7a3bc7f8acd2f495aac7e27d14fc2a51b703d2e2",
-    "url": "https://codeload.github.com/sofiakholina/sofiakholina-s_tools/zip/7a3bc7f8acd2f495aac7e27d14fc2a51b703d2e2",
-    "sha256": "f230b34d62251babd148a1d3e0fc72dfd05044fbda02a83bf165a7b9ed21b027",
-    "files": {
-     ".gitignore": "78be6917d445e25934d30f49e299e02ce3d4125e79f68dc337d63bbbf55c2992",
-     "CHANGELOG.md": "4e155fed797d411c3527bc3a5c30bfb2074f800de0854838a9d0f4d00eb86010",
-     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-     "README.md": "92cf5a63f94e9d6bc85c29a3ac075fcc1b07bb63fd25a01d1f49a19345e0ce3f",
-     "__init__.py": "9546cf9c7681e73f166281cc80fb813a92b3844b810482ae752779a0bd2ff759",
-     "fbx_reader.py": "e7c3981660a51d0d9a2f5c7dc5a2d84ca95dc8309926c42182d9ab8bdfe13da0",
-     "js/s_tools.js": "c3f5bf2dabc5991280619c953e800bc1d1397411bfe464f9a9e8197f16658a1e",
-     "mesh_writers.py": "97796f19ba18c87a42052dac3048bfd0ec3132be7781021fc950600d0e2002b0",
-     "pyproject.toml": "b615e5f8c963193858fefe95fffde4b595abb0cfa2ea46751855226ee7ce288e",
-     "textured_writers.py": "a01cbcdac32cee137966970ac71f402a0511b6f624a94da75f677c60433d7fe7",
-     "ultratex.py": "b9b033bb3e20b42e3481a9919427a8204e1350134e63e23f447f92fad40623db"
-    },
-    "compatibility": {}
-   },
-   {
-    "ref": "a80f6e8bda8f31b69e67d1dbca8243ba8880ab40",
-    "url": "https://codeload.github.com/sofiakholina/sofiakholina-s_tools/zip/a80f6e8bda8f31b69e67d1dbca8243ba8880ab40",
-    "sha256": "dcb9ab9082e5a70e8e2548327195307883c361b9ab4be29a7ed664502ead5fd9",
-    "files": {
-     ".gitignore": "78be6917d445e25934d30f49e299e02ce3d4125e79f68dc337d63bbbf55c2992",
-     "CHANGELOG.md": "4e155fed797d411c3527bc3a5c30bfb2074f800de0854838a9d0f4d00eb86010",
-     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-     "README.md": "92cf5a63f94e9d6bc85c29a3ac075fcc1b07bb63fd25a01d1f49a19345e0ce3f",
-     "__init__.py": "0dfff8abbcd2ad91c359265d3ac998937af853ce098388228e02ac56ea05688d",
-     "fbx_reader.py": "9dc754715912b0b24ca96156abfb7b1e2bd20ad709613bda959f85bdc4249e99",
-     "js/mesh_drop.js": "2f646ec30aaad4eaf84b3a9c13ec4ceeb177df2afd6aa2a16b0c7d63409ae9c1",
-     "js/s_tools.js": "ccb3dd17127e284335efddbe92c1d4c49481ab1d2a4d4cd922ae7cd705119c31",
-     "mesh_upload.py": "cea5400b54134d5266755dc57eeaadc6b006d99fffefc73bfbe600055d4aea27",
-     "mesh_writers.py": "97796f19ba18c87a42052dac3048bfd0ec3132be7781021fc950600d0e2002b0",
-     "native_match.py": "4daafc06d2f0e3ce7cd780caf19191c32addf9fd75524bb4eaac75f7671b2c28",
-     "parts.py": "6ef9b4ab84a6349529e419544c5fed38e38e4be5b257c2134bccfd0f451578da",
-     "polygon_topology.py": "b7361a8b1454de6291077bf29f38730aeac3d87e17ba0cf9a118deb80eb329ce",
-     "polygon_writers.py": "885be92a3480c2e8f2d3575d95117bd14c0b4d0301cd31ab7f71989f2857b5bb",
-     "pyproject.toml": "b615e5f8c963193858fefe95fffde4b595abb0cfa2ea46751855226ee7ce288e",
-     "textured_writers.py": "980b40166d1fb4e1082a101eb44148f7e521ee54de5501bfbd2d8cd7e291275b",
-     "ultratex.py": "b9b033bb3e20b42e3481a9919427a8204e1350134e63e23f447f92fad40623db",
-     "unified_bridge.py": "aece5f1398856ec89546317baf2b32a1604fb1add4a1d5b681513139c55a4be4"
-    },
-    "compatibility": {
-     "3d-generation": {
-      "comfyui_min": "0.45.0",
-      "requires": []
-     },
-     "3d-texturing": {
-      "comfyui_min": "0.47.1",
-      "requires": []
-     }
-    },
-    "readme_variants": [
-     {
-      "ref": "32bd05ceec2ccb3dde0e9ae561412dbcadf731b2",
-      "sha256": "53c545e321a1f0cab5e903f9a0798f26cafce04d2420f9d174d7f42190dd5116"
-     }
-    ]
-   }
-  ],
-  "workflows": {
-   "3d-generation": {
-    "SLoadImageOptional": {
-     "inputs": {
-      "image": "COMBO"
-     },
-     "outputs": [
-      "IMAGE",
-      "BOOLEAN"
-     ]
-    },
-    "SMeshClay": {
-     "inputs": {
-      "mesh": "MESH"
-     },
-     "outputs": [
-      "MESH"
-     ]
-    },
-    "SSave3D": {
-     "inputs": {
-      "mesh": "MESH",
-      "trimesh": "TRIMESH",
-      "source_topology": "S_POLYGON_SOURCE",
-      "autosave": "BOOLEAN",
-      "format": "COMBO",
-      "filename_prefix": "STRING",
-      "folder": "STRING",
-      "save_units": "COMBO",
-      "input_units": "STRING"
-     },
-     "outputs": []
-    }
-   },
-   "3d-texturing": {
-    "SLoadImageOptional": {
-     "inputs": {
-      "image": "COMBO"
-     },
-     "outputs": [
-      "IMAGE",
-      "BOOLEAN"
-     ]
-    },
-    "SSave3D": {
-     "inputs": {
-      "mesh": "MESH",
-      "trimesh": "TRIMESH",
-      "source_topology": "S_POLYGON_SOURCE",
-      "autosave": "BOOLEAN",
-      "format": "COMBO",
-      "filename_prefix": "STRING",
-      "folder": "STRING",
-      "save_units": "COMBO",
-      "input_units": "STRING"
-     },
-     "outputs": []
-    },
-    "SUltraTexBake": {
-     "inputs": {
-      "prep": "ULTRATEX_PREP",
-      "albedo_views": "IMAGE",
-      "prep_2": "ULTRATEX_PREP",
-      "albedo_views_2": "IMAGE",
-      "user_views": "STRING",
-      "view_count": "COMBO",
-      "texture_size": "INT",
-      "view_weight_power": "FLOAT",
-      "best_view_mix": "FLOAT",
-      "edge_feather_px": "FLOAT",
-      "fusion": "COMBO",
-      "detail_sharpness": "FLOAT",
-      "exposure_match": "BOOLEAN",
-      "hole_fill": "COMBO",
-      "views_2_weight": "FLOAT",
-      "generated_view_bias": "FLOAT"
-     },
-     "outputs": [
-      "TRIMESH",
-      "IMAGE",
-      "FILE_3D_GLB"
-     ]
-    },
-    "SUltraTexMatchedConditioning": {
-     "inputs": {
-      "conditioning": "CONDITIONING",
-      "vae": "VAE",
-      "prep": "ULTRATEX_PREP",
-      "right": "IMAGE",
-      "back": "IMAGE",
-      "left": "IMAGE",
-      "use_back": "BOOLEAN",
-      "use_left": "BOOLEAN",
-      "use_right": "BOOLEAN",
-      "back_image": "IMAGE",
-      "back_mask": "MASK",
-      "left_image": "IMAGE",
-      "left_mask": "MASK",
-      "right_image": "IMAGE",
-      "right_mask": "MASK"
-     },
-     "outputs": [
-      "CONDITIONING"
-     ]
-    },
-    "SUltraTexMatchedSampler": {
-     "inputs": {
-      "model": "MODEL",
-      "positive": "CONDITIONING",
-      "latent_image": "LATENT",
-      "seed": "INT",
-      "steps": "INT"
-     },
-     "outputs": [
-      "LATENT"
-     ]
-    },
-    "SUltraTexMeshAuto": {
-     "inputs": {
-      "mesh_path": "STRING",
-      "uv_mode": "COMBO"
-     },
-     "outputs": [
-      "TRIMESH",
-      "*",
-      "STRING",
-      "STRING",
-      "S_POLYGON_SOURCE"
-     ]
-    },
-    "SUltraTexUnifiedViews": {
-     "inputs": {
-      "prep": "ULTRATEX_PREP",
-      "views": "IMAGE"
-     },
-     "outputs": [
-      "IMAGE",
-      "IMAGE"
-     ]
-    }
-   }
-  },
-  "minimums": {
-   "3d-generation": "0.45.0",
-   "3d-texturing": "0.47.1"
-  }
- }
+ "version": "3.0.2",
+ "product": "3D-Texturing",
+ "workflows": [
+  "3D-Texturing.json"
+ ]
 }

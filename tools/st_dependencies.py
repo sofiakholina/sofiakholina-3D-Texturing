@@ -1,18 +1,15 @@
 # Copyright (c) 2026 Sofia Kholina — https://github.com/sofiakholina
 # SPDX-License-Identifier: GPL-3.0-only
-"""Plan additive wheel installs for the selected ComfyUI interpreter."""
+"""Install missing dependencies for the selected ComfyUI interpreter."""
 
 import importlib.metadata
-import json
 import os
 from pathlib import Path
 import re
-import shutil
 import sys
+import subprocess
 import sysconfig
-from urllib.parse import urlsplit
 
-import st_gpu as gpu
 from st_instance import canonical, private_destination
 
 
@@ -31,6 +28,8 @@ def inventory():
 
 
 def missing(requirements):
+    if not requirements:
+        return []
     from pip._vendor.packaging.requirements import Requirement
     from pip._vendor.packaging.utils import canonicalize_name
 
@@ -80,78 +79,42 @@ def pip_result(args, work, record):
     command = [sys.executable, "-I", "-B", "-m", "pip", "--isolated",
                "--disable-pip-version-check", "--no-cache-dir", *args]
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PIP_")}
-    result = gpu.run(command, timeout=900, cwd=work, env=env | {"PIP_CONFIG_FILE": os.devnull})
+    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8",
+                            errors="replace", timeout=900, cwd=work,
+                            env=env | {"PIP_CONFIG_FILE": os.devnull})
     record(f"pip {args[0]} exit={result.returncode}\n{result.stdout[-4500:]}\n{result.stderr[-4500:]}")
     return result
 
 
-def pip(args, work, record):
-    return pip_result(args, work, record).returncode == 0
+class DependencyError(RuntimeError):
+    pass
 
 
-def check(instance, work, record):
-    result = pip_result(["check"], work, record)
-    if result.returncode == 0:
-        return True
-    # The v0.45.0 official Windows release removes these three preview bundles.
-    expected = {f"comfyui-workflow-templates 0.11.105 requires comfyui-workflow-templates-media-{media}, "
-                "which is not installed." for media in ("image", "video", "other")}
-    lines = set(result.stdout.strip().splitlines())
-    marker = Path(instance.process.root) / ".comfy_environment"
-    if (result.returncode == 1 and not result.stderr.strip() and lines and lines <= expected
-            and instance.stats["system"].get("comfyui_version") == "0.45.0" and portable(instance)
-            and marker.is_file() and marker.read_text(encoding="utf-8").strip() == "local-portable"):
-        record("pip check: only preview bundles omitted by the stock Portable release are missing.")
-        return True
-    return False
-
-
-def stage(instance, requirements, work, record):
-    from pip._vendor.packaging.utils import canonicalize_name
+def install(instance, requirements, work, guard, record):
+    from pip._vendor.packaging.version import Version
 
     if not private_python(instance):
-        raise ValueError("Selected Python is not private to this ComfyUI installation")
-    if any(shutil.disk_usage(p).free < (1 << 30) for p in (work, sys.prefix)):
-        raise ValueError("Not enough space for the wheel plan")
+        raise DependencyError("Не удалось безопасно установить библиотеки в выбранный ComfyUI.",
+                              "Could not safely install libraries in the selected ComfyUI.")
     before = inventory()
-    if not check(instance, work, record):
-        raise ValueError("Existing Python dependency conflict")
-    constraints = work / "installed.txt"
-    constraints.write_text("\n".join(f"{n}=={v}" for n, v in sorted(before.items())), encoding="utf-8")
-    report = work / "plan.json"
-    if not pip(["install", "--dry-run", "--report", str(report), "--only-binary=:all:",
-                "--index-url", "https://pypi.org/simple", "-c", str(constraints), *requirements], work, record):
-        raise ValueError("No compatible additive wheel plan")
-    pins = []
-    seen = set()
-    for item in json.loads(report.read_text(encoding="utf-8"))["install"]:
-        name = canonicalize_name(item["metadata"]["name"])
-        download = item["download_info"]
-        url = urlsplit(download["url"])
-        sha = download.get("archive_info", {}).get("hashes", {}).get("sha256", "")
-        if (name in before or name in seen or name in {"torch", "torchvision", "torchaudio", "triton", "pytorch-triton"}
-                or url.scheme != "https" or url.netloc != "files.pythonhosted.org"
-                or not url.path.endswith(".whl") or not re.fullmatch(r"[0-9a-f]{64}", sha)):
-            raise ValueError(f"Unexpected wheel in Python plan: {name}")
-        seen.add(name)
-        pins.append(f"{name} @ {url._replace(fragment='').geturl()} --hash=sha256:{sha}")
-    if not pins:
-        return before, []
-    downloads = work / "downloads.txt"
-    downloads.write_text("\n".join(pins), encoding="utf-8")
-    if not pip(["download", "--no-deps", "--require-hashes", "-d", str(work), "-r", str(downloads)], work, record):
-        raise ValueError("Could not stage the approved wheels")
-    wheels = sorted(str(path) for path in work.glob("*.whl"))
-    if len(wheels) != len(pins):
-        raise ValueError("Staged wheel count differs from the plan")
-    return before, wheels
-
-
-def install(instance, plan, work, guard, record):
-    before, wheels = plan
-    if not private_python(instance) or inventory() != before or not guard():
-        raise ValueError("Selected Python changed after planning")
-    if wheels and not pip(["install", "--no-index", "--no-deps", *wheels], work, record):
-        raise RuntimeError("pip install failed after starting changes")
-    if not check(instance, work, record):
-        raise RuntimeError("pip check failed after installation")
+    constraints = work / "constraints.txt"
+    with constraints.open("w", encoding="utf-8") as stream:
+        for name, version in sorted(before.items()):
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
+                raise ValueError(f"Invalid installed package name: {name!r}")
+            print(f"{name}=={Version(version)}", file=stream)
+    if not guard():
+        raise RuntimeError("ComfyUI is running")
+    result = pip_result(["install", "--only-binary=:all:", "--index-url", "https://pypi.org/simple",
+                         "-c", str(constraints), *requirements], work, record)
+    if result.returncode:
+        if "ResolutionImpossible" in result.stderr:
+            raise DependencyError("Не удалось установить библиотеки без изменения уже установленных.",
+                                  "Could not install the libraries without changing the installed packages.")
+        if "No matching distribution found" in result.stderr:
+            raise DependencyError("Не найдена совместимая версия необходимой библиотеки.",
+                                  "No compatible prebuilt version of a required library was found.")
+        raise RuntimeError("pip install failed")
+    if missing(requirements):
+        raise DependencyError("Не все необходимые библиотеки установлены.",
+                              "Some required libraries are still missing.")

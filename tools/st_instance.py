@@ -168,16 +168,6 @@ def inspect(process, ports=None):
     return None
 
 
-def selected_server(env, ports=None):
-    running = processes()
-    if len(running) != 1:
-        return None
-    proc = running[0]
-    if proc.root != canonical(env.comfy) or proc.python != canonical(sys.executable):
-        return None
-    return inspect(proc, ports)
-
-
 def private_destination(root, path):
     root = canonical(root)
     lexical = os.path.normcase(os.path.abspath(path))
