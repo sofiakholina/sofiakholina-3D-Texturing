@@ -6,6 +6,8 @@
 
 **Текстурирование своей 3D-модели по 1–4 референсам в ComfyUI**
 
+**Видео по этому workflow на [YouTube](https://youtu.be/GSjSto-I4no) и [VK](https://vkvideo.ru/video-226908262_456239142)**
+
 **Workflow для генерации 3D-модели по изображению:** [sofiakholina-3D-Generation](https://github.com/sofiakholina/sofiakholina-3D-Generation).
 
 ## Установка
